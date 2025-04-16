@@ -1,0 +1,16 @@
+<span class="like-toggle-button">
+  <% if likeable.likes.exists?(user: current_user) %>
+    <% if likeable.is_a?(Post) %>
+      <%= button_to "💔 Unlike", post_like_path(likeable, likeable.likes.find_by(user: current_user)), method: :delete, remote: true, class: "btn btn-outline-secondary" %>
+    <% elsif likeable.is_a?(Reply) %>
+      <%= button_to "💔 Unlike", reply_like_path(likeable, likeable.likes.find_by(user: current_user)), method: :delete, remote: true, class: "btn btn-outline-secondary" %>
+    <% end %>
+  <% else %>
+    <% if likeable.is_a?(Post) %>
+      <%= button_to "💚 Like", post_likes_path(likeable), method: :post, remote: true, class: "btn btn-outline-danger" %>
+    <% elsif likeable.is_a?(Reply) %>
+      <%= button_to "💚 Like", reply_likes_path(likeable), method: :post, remote: true, class: "btn btn-outline-danger" %>
+    <% end %>
+  <% end %>
+</span>
+
